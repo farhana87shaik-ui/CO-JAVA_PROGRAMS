@@ -1,0 +1,40 @@
+class DownloadFile implements Runnable {
+    public void run() {
+        for (int i = 0; i <= 10; i++) {
+            System.out.println("DownloadFile " + i);
+        }
+    }
+}
+
+class SendEmail implements Runnable {
+    public void run() {
+        for (int i = 0; i <= 10; i++) {
+            System.out.println("Email is sent " + i);
+        }
+    }
+}
+
+class GenerateReport implements Runnable {
+    public void run() {
+        for (int i = 0; i <= 10; i++) {
+            System.out.println("Report is generated " + i);
+        }
+    }
+}
+
+public class ThreadTest {
+    public static void main(String[] args) {
+
+        DownloadFile d1 = new DownloadFile();
+        Thread t1 = new Thread(d1);
+        t1.start();
+
+        SendEmail e1 = new SendEmail();
+        Thread t2 = new Thread(e1);
+        t2.start();
+
+        GenerateReport r1 = new GenerateReport();
+        Thread t3 = new Thread(r1);
+        t3.start();
+    }
+}
